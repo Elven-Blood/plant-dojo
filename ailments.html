@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Are You Facing? · Plant Dojo Ailments</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Ailments page — scoped styles, built on the site's own tokens */
+  .cp-active { outline: 2px solid #b7ff7f; outline-offset: 2px; border-radius: 6px; }
+  .al-finder { background: rgba(255,250,242,.86); border: 1px solid #d7c58f; border-radius: 14px; padding: 1.6rem; margin-top: 2rem; }
+  .al-finder label { display: block; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; color: #7c7167; margin: 0 0 .5rem; }
+  .al-finder select, .al-finder input[type="search"] { width: 100%; font: inherit; font-size: 1.1rem; padding: .8rem 1rem; border: 2px solid #d7c58f; border-radius: 10px; background: #fff; color: #352c25; margin-bottom: 1rem; }
+  .al-finder select:focus, .al-finder input[type="search"]:focus { outline: 2px solid #668c68; border-color: #668c68; }
+  .al-finder p { margin: .2rem 0 0; color: #7c7167; line-height: 1.55; }
+  .al-card { background: rgba(255,250,242,.86); border: 1px solid #d7c58f; border-radius: 14px; margin-bottom: 1.1rem; overflow: hidden; }
+  .al-card summary { cursor: pointer; padding: 1.2rem 1.4rem; display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: baseline; list-style: none; }
+  .al-card summary::-webkit-details-marker { display: none; }
+  .al-card summary:hover { background: #fff1c8; }
+  .al-name { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.7rem; color: #0d302f; }
+  .al-tag { font-weight: 700; font-size: .9rem; color: #668c68; }
+  .al-body { padding: 0 1.4rem 1.4rem; }
+  .al-intro { margin: 0 0 1.1rem; line-height: 1.6; max-width: 68ch; }
+  .al-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .al-item { background: #fff; border: 1px solid #ded2ad; border-radius: 10px; padding: .9rem 1rem; }
+  .al-label { margin: 0 0 .3rem; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; font-size: .82rem; color: #668c68; }
+  .al-item p:last-child { margin: 0; line-height: 1.55; }
+  .al-meta { margin: 1.1rem 0 0; line-height: 1.6; }
+  .al-care { margin: 1rem 0 0; background: #fdf0d5; border: 1px solid #e0b45c; border-radius: 10px; padding: .9rem 1rem; line-height: 1.55; }
+  .al-note { max-width: 62ch; color: #7c7167; font-size: 1rem; line-height: 1.6; }
+  .cp-cta { text-align: center; }
+  .cp-cta .lead { margin-left: auto; margin-right: auto; }
+  @media (max-width: 900px) { .al-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .al-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body id="home">
+
+<header class="topbar">
+  <a class="brand" href="index.html">🌿 Plant Dojo — Master the Plant. Master Yourself.</a>
+  <nav class="nav">
+    <a href="index.html#body-os">Body OS</a>
+    <a href="index.html#organ-menus">Organ Menus</a>
+    <a href="condition-plans.html">Condition Plans</a>
+    <a href="ailments.html" class="cp-active">Ailments</a>
+    <a href="index.html#healing-hand">Healing Hand</a>
+    <a href="index.html#patients">Patients</a>
+    <a href="index.html#store">Store</a>
+    <a class="pill" href="index.html#membership">Membership</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero section">
+  <p class="eyebrow">Plant Dojo · Herbal Resource</p>
+  <h1>What are you facing?</h1>
+  <p class="lead">Pick what you're dealing with and get the plain version: the herbs people traditionally reach for, the foods that support you, a tea, a meal, and a daily practice — plus when to get a clinician involved. Start with one. Learn it. Then add the next.</p>
+  <p class="notice">Educational wellness guidance only. Not medical advice. Nothing here diagnoses, treats, or cures any condition.</p>
+</section>
+
+<!-- FINDER -->
+<section class="section" id="finder">
+  <div class="al-finder">
+    <label for="ailmentSelect">What are you facing, or what do you need help with?</label>
+    <select id="ailmentSelect">
+      <option value="">Choose one…</option>
+      <option value="headache">Headache / Migraine</option>
+      <option value="indigestion">Indigestion / Bloating</option>
+      <option value="congestion">Lung Congestion / Cough</option>
+      <option value="stress">Stress Overload</option>
+      <option value="blood-pressure">High Blood Pressure</option>
+      <option value="blood-sugar">Blood Sugar Balance</option>
+      <option value="sleep">Poor Sleep</option>
+      <option value="energy">Low Energy / Fatigue</option>
+      <option value="skin">Skin Breakouts</option>
+      <option value="joints">Joint Stiffness</option>
+      <option value="constipation">Constipation</option>
+      <option value="cycle">Period Cramps / Cycle Support</option>
+      <option value="cholesterol">High Cholesterol</option>
+      <option value="heart-health">Heart Health</option>
+      <option value="weight">Weight Management</option>
+      <option value="kidney">Kidney Health</option>
+      <option value="type1">Type 1 Diabetes — Nutrition Education</option>
+      <option value="thyroid">Thyroid Support</option>
+      <option value="fatty-liver">Fatty Liver</option>
+      <option value="pcos">PCOS</option>
+      <option value="menopause">Menopause Nutrition</option>
+      <option value="wellness">General Wellness / Balanced Nutrition</option>
+    </select>
+    <label for="ailmentSearch">Or search the list</label>
+    <input type="search" id="ailmentSearch" placeholder="Try “sleep”, “ginger”, “blood sugar”…">
+    <p>Tap any ailment below to open it. Every entry ends with a care line — read it. Knowing when to get help is part of the knowledge.</p>
+  </div>
+</section>
+
+<!-- AILMENT LIST -->
+<section class="section" id="ailments" style="padding-top: 0;">
+
+<details class="al-card" id="headache">
+  <summary><span class="al-name">Headache / Migraine</span><span class="al-tag">Head · Brain + Nervous System</span></summary>
+  <div class="al-body">
+    <p class="al-intro">Head pain, nausea, sensitivity to light and sound. The everyday support is water first, a calming herb, and a dark quiet room — then the food that steadies you.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Feverfew, ginger, peppermint, chamomile.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Water first, then ginger and magnesium-rich greens and pumpkin seeds.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Peppermint + ginger tea, sipped slowly.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Light greens and ginger broth bowl — nothing heavy.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>Dark quiet room, cold compress on the neck, slow breathing.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>Ginger ⭐2, Peppermint ⭐1, Chamomile ⭐1. Patient challenge: Headache / Migraine.</p></div>
+    </div>
+    <p class="al-meta">📖 Plans: <a href="condition-plans.html#brain">Brain</a> · <a href="condition-plans.html#nervous">Nervous System</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> a sudden worst-ever headache, or headache with weakness, vision changes, slurred speech, fever, or after a head injury — get urgent care. Headaches on 15 or more days a month deserve a clinician's look.</p>
+  </div>
+</details>
+
+<details class="al-card" id="indigestion">
+  <summary><span class="al-name">Indigestion / Bloating</span><span class="al-tag">Digestion · Gut</span></summary>
+  <div class="al-body">
+    <p class="al-intro">Bloating, nausea, heaviness, discomfort after eating. The everyday support is warm spices, gentle herbs, and slowing down enough to actually digest.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Ginger, fennel, peppermint, chamomile.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Stewed apples, fennel, fermented vegetables, celery.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Peppermint, fennel + ginger tea after meals.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Ginger apple oats, or a mushroom rice bowl with fermented vegetables.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>Walk after meals, eat without scrolling, belly breathing before you eat.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>Ginger ⭐2, Peppermint ⭐1. Patient challenge: Digestive Distress.</p></div>
+    </div>
+    <p class="al-meta">📖 Plan: <a href="condition-plans.html#gut">Gut &amp; Digestion</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> persistent pain, vomiting, blood in stool or vomit, unexplained weight loss, or trouble swallowing.</p>
+  </div>
+</details>
+
+<details class="al-card" id="congestion">
+  <summary><span class="al-name">Lung Congestion / Cough</span><span class="al-tag">Breathing · Lungs + Blood</span></summary>
+  <div class="al-body">
+    <p class="al-intro">Tight chest, mucus, cough, low breath. The everyday support is warm, aromatic, and moistening — broth, steam, and breath-supportive herbs.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Mullein, thyme, eucalyptus, garlic.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Pears, onion, garlic, mushroom broth.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Mullein, thyme + peppermint tea. Steam inhalation with thyme.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Mullein mushroom broth with garlic, onion, thyme, and rice.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>Slow nasal breathing, steam, chest-opening stretch.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>Onion ⭐1. Mullein card is next. Patient challenge: Lung Congestion.</p></div>
+    </div>
+    <p class="al-meta">📖 Plan: <a href="condition-plans.html#lungs">Lungs</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> trouble breathing, wheezing, high fever, a cough lasting over 3 weeks, or coughing up blood — get urgent care.</p>
+  </div>
+</details>
+
+<details class="al-card" id="stress">
+  <summary><span class="al-name">Stress Overload</span><span class="al-tag">Calm · Nervous System</span></summary>
+  <div class="al-body">
+    <p class="al-intro">Racing thoughts, tension, poor sleep. The everyday support is warmth, calm herbs, and a slower exhale — longer out than in — until the body gets the message.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Lavender, lemon balm, chamomile, passionflower.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Oats, leafy greens, avocado, pumpkin seeds.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Chamomile + lemon balm tea in the evening.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Mushroom and greens rice bowl with garlic and lemon.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>Slow breathing, then ten quiet minutes with no screens.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>Lavender ⭐1, Chamomile ⭐1, Basil ⭐1. Patient challenge: Stress Overload.</p></div>
+    </div>
+    <p class="al-meta">📖 Plan: <a href="condition-plans.html#nervous">Nervous System</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> panic attacks, sleep problems lasting weeks, or thoughts of harming yourself — reach out to a clinician or crisis line right away.</p>
+  </div>
+</details>
+
+<details class="al-card" id="blood-pressure">
+  <summary><span class="al-name">High Blood Pressure</span><span class="al-tag">Heart · Heart + Blood</span></summary>
+  <div class="al-body">
+    <p class="al-intro">Blood pressure that runs high. The everyday support is the food pattern people use alongside their care: beets and greens, less salt, a daily walk — steady, not extreme.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Hibiscus, garlic, hawthorn — traditionally used for circulation support.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Beets, leafy greens, oats, berries, beans. Less salt, less alcohol.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Hibiscus tea, once a day.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Beet and greens bowl with beans.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>A daily walk and slow breathing.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>Garlic ⭐2. Hawthorn card is next.</p></div>
+    </div>
+    <p class="al-meta">📖 Plans: <a href="condition-plans.html#heart">Heart</a> · <a href="condition-plans.html#blood">Blood &amp; Circulation</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> very high readings with chest pain, shortness of breath, or vision changes — get urgent care. This page doesn't replace blood pressure care or medication: never stop or change prescribed medicine without your clinician.</p>
+  </div>
+</details>
+
+<details class="al-card" id="blood-sugar">
+  <summary><span class="al-name">Blood Sugar Balance</span><span class="al-tag">Blood Sugar · Blood + Gut</span></summary>
+  <div class="al-body">
+    <p class="al-intro">For people working on steady blood sugar, alongside their clinician — not instead of care. The everyday support is fiber first, protein with every meal, and a walk after eating.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Cinnamon, fenugreek, bitter melon — traditionally used for blood sugar support.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Fiber first: beans, lentils, greens. Protein + fiber at every meal, berries, whole grains.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Cinnamon tea, and water with every meal.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Lentil and greens bowl with beans and vegetables.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>Ten-minute walk after meals, regular meal times, steady sleep.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>Cinnamon ⭐2 (Blood Sugar / Warmth).</p></div>
+    </div>
+    <p class="al-meta">📖 Plans: <a href="condition-plans.html#blood">Blood &amp; Circulation</a> · <a href="condition-plans.html#gut">Gut &amp; Digestion</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> you take diabetes medication or insulin, talk to your clinician before changing food, herbs, or routine — some herbs can change blood sugar. Get care promptly for very high or low readings, extreme thirst, frequent urination, confusion, or fruity-smelling breath.</p>
+  </div>
+</details>
+
+<details class="al-card" id="sleep">
+  <summary><span class="al-name">Poor Sleep</span><span class="al-tag">Sleep · Nervous System</span></summary>
+  <div class="al-body">
+    <p class="al-intro">Trouble falling asleep or staying asleep. The everyday support is a real wind-down: same time, same tea, same dark room — the body sleeps on rhythm, not willpower.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Lavender, chamomile, passionflower, lemon balm.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Oats, banana, tart cherry, leafy greens.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Chamomile + lavender evening tea, or warm oat milk with cinnamon.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Light evening oats with banana and cinnamon.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>Same wind-down nightly, no screens the last hour, cool dark room.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>Lavender ⭐1, Chamomile ⭐1.</p></div>
+    </div>
+    <p class="al-meta">📖 Plan: <a href="condition-plans.html#nervous">Nervous System</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> loud snoring with breathing pauses, falling asleep while driving, or sleep problems lasting over 3 weeks.</p>
+  </div>
+</details>
+
+<details class="al-card" id="energy">
+  <summary><span class="al-name">Low Energy / Fatigue</span><span class="al-tag">Energy · Kidneys + Blood</span></summary>
+  <div class="al-body">
+    <p class="al-intro">Tired all the time, running on empty. The everyday support is mineral-rich food, water, morning light, and protecting your reserves instead of spending them all by noon.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Nettle, ginger, maca.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Iron-rich greens, lentils, beets, beans — with vitamin C foods (citrus, peppers) at the same meal.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Nettle tea in the morning, ginger tea through the day.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Lentil, beet, and greens bowl.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>Morning light, regular sleep, legs up the wall, rest when tired.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>Ginger ⭐2.</p></div>
+    </div>
+    <p class="al-meta">📖 Plans: <a href="condition-plans.html#kidneys">Kidneys &amp; Adrenals</a> · <a href="condition-plans.html#blood">Blood &amp; Circulation</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> fatigue lasting over 2 weeks, chest pain, shortness of breath, very heavy periods, or dizziness — a clinician can check iron, thyroid, and other causes.</p>
+  </div>
+</details>
+
+<details class="al-card" id="skin">
+  <summary><span class="al-name">Skin Breakouts</span><span class="al-tag">Skin · Skin &amp; Lymph</span></summary>
+  <div class="al-body">
+    <p class="al-intro">Breakouts, clogged skin, dullness. The everyday support is light, watery food, floral herbs, water — and movement, because lymph only moves when you do.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Calendula, burdock, red clover, nettle.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Cucumber, citrus, greens, watermelon, plenty of water.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Calendula + burdock tea, lemon water through the day.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Citrus, cucumber, parsley, and greens salad.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>Dry brushing, gentle sweat, steady sleep.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>Calendula card is next — it's already in the deck file.</p></div>
+    </div>
+    <p class="al-meta">📖 Plan: <a href="condition-plans.html#skin">Skin &amp; Lymph</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> painful cysts, scarring, spreading redness, or fever with a skin infection.</p>
+  </div>
+</details>
+
+<details class="al-card" id="joints">
+  <summary><span class="al-name">Joint Stiffness</span><span class="al-tag">Movement · Blood + Liver</span></summary>
+  <div class="al-body">
+    <p class="al-intro">Stiff, achy joints — worse in the morning or in the cold. The everyday support is warming spices, colorful food, and gentle daily movement to keep things loose.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Turmeric, ginger, cinnamon.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Turmeric, ginger, berries, leafy greens, flax, chia, and walnuts.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Golden milk: turmeric + oat milk + cinnamon.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Turmeric lentil stew with greens.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>Gentle daily movement, warm compress, stretching.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>Ginger ⭐2, Cinnamon ⭐2.</p></div>
+    </div>
+    <p class="al-meta">📖 Plans: <a href="condition-plans.html#blood">Blood &amp; Circulation</a> · <a href="condition-plans.html#liver">Liver</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> a hot swollen joint, fever, inability to bear weight, or stiffness lasting over 6 weeks.</p>
+  </div>
+</details>
+
+<details class="al-card" id="constipation">
+  <summary><span class="al-name">Constipation</span><span class="al-tag">Digestion · Gut</span></summary>
+  <div class="al-body">
+    <p class="al-intro">Sluggish digestion, infrequent or hard stools. The everyday support is fiber, water, and a routine — the gut likes rhythm more than anything.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Fennel, ginger, dandelion.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Fiber: beans, lentils, oats, greens. Prunes, and water with every meal.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Warm lemon water in the morning, fennel tea after meals.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Lentil and greens bowl; stewed apples with cinnamon.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>Morning walk, a regular routine, and don't rush.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>Peppermint ⭐1, Ginger ⭐2.</p></div>
+    </div>
+    <p class="al-meta">📖 Plan: <a href="condition-plans.html#gut">Gut &amp; Digestion</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> lasting over 3 weeks, blood, severe pain, vomiting, or inability to pass gas.</p>
+  </div>
+</details>
+
+<details class="al-card" id="cycle">
+  <summary><span class="al-name">Period Cramps / Cycle Support</span><span class="al-tag">Cycle · Reproductive</span></summary>
+  <div class="al-body">
+    <p class="al-intro">Cramps, heavy flow, cycle discomfort. The everyday support is warmth, mineral-rich food, rest — and the classic women's herbs traditionally used for cycle support.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Raspberry leaf, nettle, ginger, cinnamon.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Beets, leafy greens, tahini, pumpkin seeds, raspberries.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Raspberry leaf + nettle tea; ginger tea for cramps.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Warm quinoa bowl with beets, greens, and tahini.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>Rest when tired, gentle hip-opening stretch, heat on the belly.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>No card yet — raspberry leaf is next.</p></div>
+    </div>
+    <p class="al-meta">📖 Plan: <a href="condition-plans.html#reproductive">Reproductive</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> pain that stops daily life, very heavy bleeding, fainting, fever, or bleeding between periods.</p>
+  </div>
+</details>
+
+<details class="al-card" id="cholesterol">
+  <summary><span class="al-name">High Cholesterol</span><span class="al-tag">Heart · Heart + Blood + Liver</span></summary>
+  <div class="al-body">
+    <p class="al-intro">Cholesterol that runs high on labs. The everyday support is the food pattern heart associations point to: soluble fiber, plants, healthy fats — and less of the foods that raise it.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Garlic, turmeric, fenugreek — traditionally used for circulation and metabolic support.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Emphasize: oats, beans, lentils, leafy greens, walnuts, flax, chia. Limit: fried foods, processed meats, full-fat dairy, excess saturated fat.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Green tea, hibiscus tea, unsweetened.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Oat and walnut bowl for breakfast; lentil and greens bowl for dinner.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>A daily walk, and cook at home most days so you control the fat and salt.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>Garlic ⭐2.</p></div>
+    </div>
+    <p class="al-meta">📖 Plans: <a href="condition-plans.html#heart">Heart</a> · <a href="condition-plans.html#blood">Blood &amp; Circulation</a> · <a href="condition-plans.html#liver">Liver</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> cholesterol is checked by labs, not by feel — get yours checked and talk it through with a clinician, especially with chest pain or a family history of early heart disease. Medication decisions are medical; never stop prescribed medicine on the basis of food alone.</p>
+  </div>
+</details>
+
+<details class="al-card" id="heart-health">
+  <summary><span class="al-name">Heart Health</span><span class="al-tag">Heart · Heart + Blood</span></summary>
+  <div class="al-body">
+    <p class="al-intro">General heart health — keeping circulation, rhythm, and pressure steady over the long term. The everyday support is the overall pattern: plants, movement, sleep, and less salt and alcohol.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Hawthorn, hibiscus, garlic, cacao.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Emphasize: beets, berries, leafy greens, oats, beans, nuts. Limit: excess salt, processed foods, alcohol, trans fats.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Hawthorn + hibiscus tea, once a day.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Beet, berry, and greens bowl with beans and pumpkin seeds.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>Daily movement, steady sleep, and a gratitude note — the heart plan is food and feeling together.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>Garlic ⭐2. Hawthorn card is next.</p></div>
+    </div>
+    <p class="al-meta">📖 Plans: <a href="condition-plans.html#heart">Heart</a> · <a href="condition-plans.html#blood">Blood &amp; Circulation</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> chest pain, shortness of breath, palpitations, or fainting — get urgent care. Any new heart symptom deserves a clinician, not a tea.</p>
+  </div>
+</details>
+
+<details class="al-card" id="weight">
+  <summary><span class="al-name">Weight Management</span><span class="al-tag">Balance · Gut + Whole Body</span></summary>
+  <div class="al-body">
+    <p class="al-intro">Working toward a steady, healthy weight. The everyday support is not a crash diet — it's a full plate that happens to be mostly plants, plus walking, sleep, and regular meals.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Ginger, green tea, cinnamon.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Emphasize: vegetables, fiber, beans, lentils, whole grains, water. Limit: sugary drinks, oversized portions, late-night snacking, ultra-processed foods.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Green tea or ginger tea, unsweetened; water with every meal.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Big vegetable and lentil bowl with whole grains — half the plate vegetables.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>Walk after meals, regular meal times, steady sleep. Plate method: half vegetables, quarter protein, quarter whole grains.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>Ginger ⭐2, Cinnamon ⭐2.</p></div>
+    </div>
+    <p class="al-meta">📖 Plans: <a href="condition-plans.html#gut">Gut &amp; Digestion</a> · <a href="condition-plans.html#whole-body">Whole Body</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> rapid unexplained weight loss or gain, or distress around eating — talk to a clinician. No crash diets, no skipping meals to lose weight fast.</p>
+  </div>
+</details>
+
+<details class="al-card" id="kidney">
+  <summary><span class="al-name">Kidney Health</span><span class="al-tag">Water · Kidneys &amp; Adrenals</span></summary>
+  <div class="al-body">
+    <p class="al-intro">Kidney health is the most individual entry on this page: what helps depends on your labs and stage. This is general education only — a kidney diet is built with your clinician or renal dietitian, never from a webpage alone.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Nettle, corn silk — traditionally used for urinary support. Check with your clinician first: some herbs affect the kidneys and potassium.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Emphasize: water, cucumber, celery, cauliflower, berries. Limit: excess salt, processed foods, cola and phosphorus additives, excess protein — portions depend on your labs, ask your care team.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Nettle tea (with clinician approval), cucumber water through the day.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Cauliflower, cucumber, and herb bowl with a moderate, clinician-guided protein portion.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>Steady hydration, less salt, rest — and keep your lab appointments.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>No card yet — nettle is next.</p></div>
+    </div>
+    <p class="al-meta">📖 Plan: <a href="condition-plans.html#kidneys">Kidneys &amp; Adrenals</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> swelling, very low urine output, blood in urine, severe fatigue, or trouble breathing — get care promptly. Kidney food choices depend on your labs; this entry is general education, not a kidney diet.</p>
+  </div>
+</details>
+
+<details class="al-card" id="type1">
+  <summary><span class="al-name">Type 1 Diabetes — Nutrition Education</span><span class="al-tag">Education · Blood + Gut</span></summary>
+  <div class="al-body">
+    <p class="al-intro">Type 1 diabetes always needs insulin — food never replaces it. This entry is education for living with it: how food, timing, and insulin work together, always with your diabetes team.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Cinnamon — traditionally used for blood sugar support. Insulin users must check with their clinician before any herb change.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Emphasize: fiber, whole grains, vegetables, protein + fat at meals to slow glucose rise. Limit: sugary drinks. Note: juice has a medical role in treating lows — ask your care team how they want you to use it.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Cinnamon tea, water — unsweetened, always.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Balanced plate: half vegetables, quarter protein, quarter whole grains — counted the way your care team taught you.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>Check glucose as directed, carry fast-acting glucose, walk after meals.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>Cinnamon ⭐2 (Blood Sugar / Warmth).</p></div>
+    </div>
+    <p class="al-meta">📖 Plans: <a href="condition-plans.html#blood">Blood &amp; Circulation</a> · <a href="condition-plans.html#gut">Gut &amp; Digestion</a> · See also: <a href="#blood-sugar">Blood Sugar Balance</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> vomiting, rapid breathing, fruity-smelling breath, or confusion — these can signal diabetic ketoacidosis (DKA), an emergency. Any food or herb change goes through your diabetes team first.</p>
+  </div>
+</details>
+
+<details class="al-card" id="thyroid">
+  <summary><span class="al-name">Thyroid Support</span><span class="al-tag">Balance · Thyroid</span></summary>
+  <div class="al-body">
+    <p class="al-intro">The thyroid sets the pace of the body — energy, temperature, mood, weight. The everyday support is minerals from food, regular meals, steady sleep, and stress kept low. Thyroid conditions are managed with medication and labs; food supports the system, it never replaces the medicine.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Ashwagandha, lemon balm, nettle — traditionally used for stress and thyroid support. Check with your clinician first: some herbs can change thyroid levels.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Emphasize: selenium from 1–2 Brazil nuts a day, iodine from iodized salt and seaweed in normal food amounts, zinc from pumpkin seeds and beans, leafy greens. Limit: skipping meals, excess alcohol, ultra-processed foods.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Lemon balm + nettle tea, unsweetened.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Quinoa bowl with greens, beans, and Brazil nuts.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>Steady sleep routine and a slow morning — no rushing the first hour.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>No card yet — ashwagandha is next. Closest cards: Chamomile and Lavender for the calm side.</p></div>
+    </div>
+    <p class="al-meta">📖 Plan: <a href="condition-plans.html#thyroid">Thyroid</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> racing heart, unexplained weight change, severe fatigue, or swelling in the neck — get checked. Never adjust thyroid medication based on food or herbs.</p>
+  </div>
+</details>
+
+<details class="al-card" id="fatty-liver">
+  <summary><span class="al-name">Fatty Liver</span><span class="al-tag">Liver · Liver</span></summary>
+  <div class="al-body">
+    <p class="al-intro">Fatty liver means extra fat stored in the liver. The everyday support is the pattern liver specialists point to: bitter greens, less sugar and alcohol, steady movement, and gradual weight change — not a cleanse.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Milk thistle, dandelion, turmeric — traditionally used for liver support.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Emphasize: bitter greens, beets, lemon, whole grains, beans. Limit: alcohol, sugary drinks, fried foods, excess added sugar.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Dandelion root tea, green tea, unsweetened.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Liver reset green bowl: quinoa, beets, bitter greens, and mushrooms.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>Daily walk, no alcohol, steady sleep.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>No card yet — milk thistle is next.</p></div>
+    </div>
+    <p class="al-meta">📖 Plan: <a href="condition-plans.html#liver">Liver</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> fatigue, yellowing eyes or skin, abdominal swelling, or dark urine — fatty liver is diagnosed and monitored medically, so get checked rather than guessing.</p>
+  </div>
+</details>
+
+<details class="al-card" id="pcos">
+  <summary><span class="al-name">PCOS</span><span class="al-tag">Hormones · Reproductive + Blood + Gut</span></summary>
+  <div class="al-body">
+    <p class="al-intro">PCOS (polycystic ovary syndrome) affects hormones, cycles, and blood sugar. The everyday support is steady blood sugar plus rest and movement — fiber and protein at every meal, and less added sugar.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Cinnamon, spearmint, fenugreek — traditionally used for metabolic and cycle support.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Emphasize: fiber, protein at every meal, whole grains, greens, berries, healthy fats. Limit: sugary drinks, refined carbs, excess added sugar.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Spearmint + cinnamon tea, unsweetened.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Lentil and greens bowl with a protein source.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>Strength + walking, steady sleep, stress care.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>Cinnamon ⭐2.</p></div>
+    </div>
+    <p class="al-meta">📖 Plans: <a href="condition-plans.html#reproductive">Reproductive</a> · <a href="condition-plans.html#blood">Blood &amp; Circulation</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> irregular or missing periods, excess hair growth, acne, difficulty conceiving, or pelvic pain — PCOS is diagnosed medically and usually needs a care team, not food alone.</p>
+  </div>
+</details>
+
+<details class="al-card" id="menopause">
+  <summary><span class="al-name">Menopause Nutrition</span><span class="al-tag">Change of Life · Reproductive + Blood + Nervous</span></summary>
+  <div class="al-body">
+    <p class="al-intro">Menopause changes hormones, sleep, bones, and temperature regulation. The everyday support is calcium-rich plants, steady protein, strength work, and sleep — plus cooling strategies for hot flashes.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Red clover, black cohosh, sage — traditionally used for menopause support. Check with your clinician first: these can interact with medicines and the liver.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Emphasize: calcium-rich greens, beans, soy foods (tofu, tempeh), flax, berries. Limit: alcohol, caffeine, spicy foods if they trigger flashes, excess salt.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Sage tea, red clover tea, cool water.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>Tofu, greens, and flax bowl with whole grains.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>Strength training, a steady sleep routine, and cooling strategies for flashes.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>No card yet — red clover is next.</p></div>
+    </div>
+    <p class="al-meta">📖 Plans: <a href="condition-plans.html#reproductive">Reproductive</a> · <a href="condition-plans.html#blood">Blood &amp; Circulation</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> bleeding after menopause, severe symptoms, or bone health concerns — get checked. Herbs for menopause can interact with medicines, so clear them with your clinician first.</p>
+  </div>
+</details>
+
+<details class="al-card" id="wellness">
+  <summary><span class="al-name">General Wellness / Balanced Nutrition</span><span class="al-tag">Everyday · Whole Body</span></summary>
+  <div class="al-body">
+    <p class="al-intro">No single complaint — just eating well, every day. The everyday support is the daily base: half a plate of vegetables, beans or lentils daily, whole grains, fruit, nuts and seeds, and water.</p>
+    <div class="al-grid">
+      <div class="al-item"><p class="al-label">Herbs</p><p>Ginger, turmeric, green tea — the everyday three.</p></div>
+      <div class="al-item"><p class="al-label">Foods</p><p>Emphasize: half a plate of vegetables, whole grains, beans or lentils daily, fruit, nuts and seeds. Limit: sugary drinks, ultra-processed foods, excess salt.</p></div>
+      <div class="al-item"><p class="al-label">Tea &amp; Drink</p><p>Green tea, ginger tea, water with every meal.</p></div>
+      <div class="al-item"><p class="al-label">Meal</p><p>The daily base bowl: greens, grains, beans, and vegetables.</p></div>
+      <div class="al-item"><p class="al-label">Daily Practice</p><p>Walk daily, keep a sleep rhythm, cook at home most days.</p></div>
+      <div class="al-item"><p class="al-label">Cards to Play</p><p>Any White Belt card — draw one and cook it this week.</p></div>
+    </div>
+    <p class="al-meta">📖 Plan: <a href="condition-plans.html#whole-body">Whole Body</a></p>
+    <p class="al-care"><b>Get care promptly if:</b> general wellness is prevention and habits — any new symptom, unexplained change, or worry deserves a clinician's look, not a wait-and-see.</p>
+  </div>
+</details>
+
+</section>
+
+<!-- GO DEEPER -->
+<section class="section alt cp-cta">
+  <p class="eyebrow">Go Deeper</p>
+  <h2>One ailment is free. The whole system is the membership.</h2>
+  <p class="lead">This directory is free to explore. Members get the full protocols as printable cards, a new ailment every week, the complete Healing Hand deck, and weekly meal plans matched to what they're facing — plus the 21-Day Kitchen Reset.</p>
+  <div class="actions">
+    <a class="btn" href="index.html#membership">See Membership</a>
+    <a class="btn ghost" href="condition-plans.html">Explore the Condition Plans</a>
+    <a class="btn ghost" href="index.html#healing-hand">Play Healing Hand</a>
+  </div>
+  <p class="al-note" style="margin: 2rem auto 0;">Plant Dojo offers educational wellness guidance only — not medical advice. Nothing here diagnoses, treats, or cures any condition. If you have a health concern, talk to your clinician.</p>
+</section>
+
+<footer class="section" style="padding-top: 2rem;">
+  <p>© <span id="year">2026</span> Plant Dojo Body OS + Healing Hand · Educational use only.</p>
+  <p><a href="#home">Back to top ↑</a> · <a href="index.html">Plant Dojo home</a> · <a href="condition-plans.html">Condition Plans</a></p>
+</footer>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+var sel = document.getElementById('ailmentSelect');
+sel.addEventListener('change', function () {
+  var id = sel.value;
+  if (!id) return;
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.open = true;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+var q = document.getElementById('ailmentSearch');
+q.addEventListener('input', function () {
+  var t = q.value.trim().toLowerCase();
+  document.querySelectorAll('.al-card').forEach(function (c) {
+    c.style.display = (!t || c.textContent.toLowerCase().indexOf(t) !== -1) ? '' : 'none';
+  });
+});
+</script>
+</body>
+</html>

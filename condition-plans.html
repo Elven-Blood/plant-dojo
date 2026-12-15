@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Condition Plans · Plant Dojo</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Condition Plans page — scoped styles, built on the site's own tokens */
+  .cp-active { outline: 2px solid #b7ff7f; outline-offset: 2px; border-radius: 6px; }
+  .cp-howto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
+  .cp-step { background: rgba(255,250,242,.86); border: 1px solid #d7c58f; border-radius: 14px; padding: 1.4rem 1.5rem; }
+  .cp-step b { display: block; font-size: 1.05rem; margin-bottom: .4rem; color: #0d302f; }
+  .cp-step p { margin: 0; color: #352c25; }
+  .cp-jump { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
+  .cp-jump a { display: inline-block; background: #fff8df; border: 1px solid #d7c58f; border-radius: 999px; padding: .55rem 1.1rem; font-weight: 700; color: #0d302f; text-decoration: none; font-size: .95rem; }
+  .cp-jump a:hover { background: #b7ff7f; border-color: #b7ff7f; }
+  .cp-plan { border-top: 3px solid var(--menuColor, #668c68); }
+  .cp-plan .eyebrow { color: var(--menuColor, #668c68); }
+  .cp-why { max-width: 62ch; font-size: 1.15rem; line-height: 1.6; }
+  .cp-herbs { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1.2rem 0 1.8rem; }
+  .cp-herbs span { font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; color: #7c7167; }
+  .cp-herbs i { font-style: normal; background: var(--menuColor, #668c68); color: #fff; border-radius: 999px; padding: .35rem .9rem; font-weight: 700; font-size: .95rem; }
+  .cp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+  .cp-item { background: rgba(255,250,242,.86); border: 1px solid #d7c58f; border-radius: 12px; padding: 1.1rem 1.2rem; }
+  .cp-label { margin: 0 0 .35rem; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; color: var(--menuColor, #668c68); }
+  .cp-item p:last-child { margin: 0; line-height: 1.55; }
+  .cp-note { max-width: 62ch; color: #7c7167; font-size: 1rem; line-height: 1.6; }
+  .cp-play { margin-top: 1.4rem; background: #fff1c8; border: 1px dashed var(--menuColor, #668c68); border-radius: 12px; padding: 1rem 1.2rem; }
+  .cp-play p:last-child { margin: 0; line-height: 1.55; }
+  .cp-cta { text-align: center; }
+  .cp-cta .lead { margin-left: auto; margin-right: auto; }
+  @media (max-width: 900px) {
+    .cp-howto, .cp-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .cp-howto, .cp-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body id="home">
+
+<header class="topbar">
+  <a class="brand" href="index.html">🌿 Plant Dojo — Master the Plant. Master Yourself.</a>
+  <nav class="nav">
+    <a href="index.html#body-os">Body OS</a>
+    <a href="index.html#organ-menus">Organ Menus</a>
+    <a href="condition-plans.html" class="cp-active">Condition Plans</a>
+    <a href="index.html#healing-hand">Healing Hand</a>
+    <a href="index.html#patients">Patients</a>
+    <a href="index.html#store">Store</a>
+    <a class="pill" href="index.html#membership">Membership</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero section">
+  <p class="eyebrow">Plant Dojo · Condition Plans</p>
+  <h1>One plan per system. Food as training.</h1>
+  <p class="lead">Every system in your body has its own plan: the foods that support it, the herbs and teas traditionally used for it, a drink, a warm meal, a daily practice, and one honest question to sit with. Pick one system. Start with the tea and one meal. Do the practice for a week. Then add the next.</p>
+  <div class="actions">
+    <a class="btn" href="#plans">Find your system ↓</a>
+    <a class="btn ghost" href="index.html#body-os">Back to the body map</a>
+  </div>
+  <p class="notice">Educational wellness guidance only. Not medical advice.</p>
+</section>
+
+<!-- HOW TO USE -->
+<section class="section">
+  <p class="eyebrow">How to use this page</p>
+  <h2>Three steps. No guessing.</h2>
+  <div class="cp-howto">
+    <div class="cp-step">
+      <b>1 · Pick one system</b>
+      <p>Start where you feel it most — the gut, the sleep, the stress, the skin. One system at a time beats twelve at once.</p>
+    </div>
+    <div class="cp-step">
+      <b>2 · Start with the tea + one meal</b>
+      <p>Every plan opens with a tea and a warm meal. Those two alone put the plan on your table the same day you read it.</p>
+    </div>
+    <div class="cp-step">
+      <b>3 · Do the practice for a week</b>
+      <p>Food is half the plan. The daily practice — a walk, a stretch, a breath, a journal line — is the other half. One week, then add the next system.</p>
+    </div>
+  </div>
+  <nav class="cp-jump" id="plans" aria-label="Jump to a system plan">
+    <a href="#liver">Liver</a>
+    <a href="#heart">Heart</a>
+    <a href="#lungs">Lungs</a>
+    <a href="#gut">Gut &amp; Digestion</a>
+    <a href="#brain">Brain</a>
+    <a href="#thyroid">Thyroid</a>
+    <a href="#nervous">Nervous System</a>
+    <a href="#eyes">Eyes &amp; Vision</a>
+    <a href="#skin">Skin &amp; Lymph</a>
+    <a href="#kidneys">Kidneys &amp; Adrenals</a>
+    <a href="#blood">Blood &amp; Circulation</a>
+    <a href="#spleen">Spleen</a>
+    <a href="#reproductive">Reproductive</a>
+    <a href="#whole-body">Whole Body · Daily Base</a>
+  </nav>
+</section>
+
+<!-- HOW THE GAME AND THE PLANS PLAY TOGETHER -->
+<section class="section alt">
+  <p class="eyebrow">Healing Hand · Play</p>
+  <h2>Draw a card. Cook the card.</h2>
+  <p class="cp-why">The plans and the game are one loop. Draw herb cards, match them to a patient challenge, support the organ system — then cook the card that week, and the lesson lands on the plate. Every plan below names its cards, so you always know what to play and what to cook.</p>
+  <div class="cp-howto">
+    <div class="cp-step">
+      <b>Draw</b>
+      <p>Draw herb cards from the White Belt deck and flip them to see what each herb does.</p>
+    </div>
+    <div class="cp-step">
+      <b>Match</b>
+      <p>Match herbs to a patient challenge: Digestive Distress, Lung Congestion, Stress Overload, or Headache / Migraine.</p>
+    </div>
+    <div class="cp-step">
+      <b>Cook the card</b>
+      <p>Take the card you played and cook it this week — tea, soup, salad, or a warm meal. Learning you can taste.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LIVER -->
+<section class="section cp-plan" id="liver" style="--menuColor:#d99042">
+  <p class="eyebrow">Processing / Release · Release / Reset</p>
+  <h2>Liver Plan</h2>
+  <p class="cp-why">Liver menus use bitter greens, roots, lemon, beets, and simple meals to support the idea of processing and release. Bitter is the flavor that wakes this system up — a little bitterness every day keeps things moving.</p>
+  <div class="cp-herbs"><span>Herbs</span><i>dandelion</i><i>burdock</i><i>milk thistle</i><i>turmeric</i></div>
+  <div class="cp-grid">
+    <div class="cp-item"><p class="cp-label">Tea</p><p>Dandelion root + burdock tea, once a day.</p></div>
+    <div class="cp-item"><p class="cp-label">Cooler / Juice</p><p>Lemon, celery, cucumber, and ginger green juice.</p></div>
+    <div class="cp-item"><p class="cp-label">Salad</p><p>Arugula, dandelion greens, beet, and lemon salad.</p></div>
+    <div class="cp-item"><p class="cp-label">Warm Meal</p><p>Liver reset green bowl: quinoa, beets, bitter greens, and mushrooms.</p></div>
+    <div class="cp-item"><p class="cp-label">Snack</p><p>Apple slices with lemon and cinnamon.</p></div>
+    <div class="cp-item"><p class="cp-label">Daily Practice</p><p>Twisting stretch, then declutter one small space.</p></div>
+    <div class="cp-item"><p class="cp-label">Ease Up On</p><p>Alcohol, greasy overload, and late-night heavy meals.</p></div>
+    <div class="cp-item"><p class="cp-label">Journal</p><p>“What am I ready to process and release?”</p></div>
+  </div>
+  <div class="cp-play"><p class="cp-label">🃏 Healing Hand — Play it</p><p>No White Belt card yet for this system — the next cards to build are dandelion, burdock, milk thistle, and turmeric, the four herbs in this plan.</p></div>
+</section>
+
+<!-- HEART -->
+<section class="section alt cp-plan" id="heart" style="--menuColor:#c85d5d">
+  <p class="eyebrow">Love / Circulation · Circulate / Nourish</p>
+  <h2>Heart Plan</h2>
+  <p class="cp-why">Heart menus use red plants, tart herbs, gentle movement, and emotional reflection. Red foods support circulation rhythm, and the practice is just as much a part of the plan as the plate.</p>
+  <div class="cp-herbs"><span>Herbs</span><i>hawthorn</i><i>hibiscus</i><i>rose</i><i>cacao</i></div>
+  <div class="cp-grid">
+    <div class="cp-item"><p class="cp-label">Tea</p><p>Hawthorn + hibiscus heart tea, once a day.</p></div>
+    <div class="cp-item"><p class="cp-label">Cooler / Juice</p><p>Beet, berry, pomegranate, and lime tonic.</p></div>
+    <div class="cp-item"><p class="cp-label">Salad</p><p>Beet, berry, arugula, and pumpkin seed salad.</p></div>
+    <div class="cp-item"><p class="cp-label">Warm Meal</p><p>Beet hibiscus plate with greens and mushroom protein.</p></div>
+    <div class="cp-item"><p class="cp-label">Snack</p><p>Pomegranate with dark chocolate.</p></div>
+    <div class="cp-item"><p class="cp-label">Daily Practice</p><p>Write one gratitude note, then take a gentle walk.</p></div>
+    <div class="cp-item"><p class="cp-label">Ease Up On</p><p>Holding resentment, excess salt, and emotional shutdown.</p></div>
+    <div class="cp-item"><p class="cp-label">Journal</p><p>“What does my heart need protected?”</p></div>
+  </div>
+  <div class="cp-play"><p class="cp-label">🃏 Healing Hand — Play it</p><p>No Heart card on the page yet — hawthorn is already in the deck file, it just needs its card. Next up: hibiscus, rose, and cacao.</p></div>
+</section>
+
+<!-- LUNGS -->
+<section class="section cp-plan" id="lungs" style="--menuColor:#75aadb">
+  <p class="eyebrow">Breath / Release · Release / Reset</p>
+  <h2>Lungs Plan</h2>
+  <p class="cp-why">Lung menus are light, aromatic, and moistening, centered on breath-supportive herbs. The food is gentle by design — nothing heavy sitting on the breath — and the practice is the breathing itself.</p>
+  <div class="cp-herbs"><span>Herbs</span><i>mullein</i><i>thyme</i><i>peppermint</i><i>ginger</i></div>
+  <div class="cp-grid">
+    <div class="cp-item"><p class="cp-label">Tea</p><p>Mullein, thyme, and peppermint tea, once a day.</p></div>
+    <div class="cp-item"><p class="cp-label">Cooler / Juice</p><p>Pear, cucumber, mint, and lime cooler.</p></div>
+    <div class="cp-item"><p class="cp-label">Salad</p><p>Cucumber, pear, mint, greens, and lemon salad.</p></div>
+    <div class="cp-item"><p class="cp-label">Warm Meal</p><p>Mullein mushroom broth with garlic, onion, thyme, and rice.</p></div>
+    <div class="cp-item"><p class="cp-label">Snack</p><p>Steamed pear with cinnamon.</p></div>
+    <div class="cp-item"><p class="cp-label">Daily Practice</p><p>Slow nasal breathing and a chest-opening stretch.</p></div>
+    <div class="cp-item"><p class="cp-label">Ease Up On</p><p>Smoke, heavy fried foods, and shallow breathing.</p></div>
+    <div class="cp-item"><p class="cp-label">Journal</p><p>“What pressure needs air?”</p></div>
+  </div>
+  <div class="cp-play"><p class="cp-label">🃏 Healing Hand — Play it</p><p>In hand: Onion ⭐1 (Circulation / Immunity). Patient challenge: Lung Congestion — mullein, thyme, eucalyptus, garlic. Mullein is already in the deck file; its card is next. Cook the card: onion broths, soups, and sautés.</p></div>
+</section>
+
+<!-- GUT & DIGESTION -->
+<section class="section alt cp-plan" id="gut" style="--menuColor:#78a96b">
+  <p class="eyebrow">Digest / Transform · Digest / Nourish</p>
+  <h2>Gut &amp; Digestion Plan</h2>
+  <p class="cp-why">Digestive menus use warm spices, fiber, gentle herbs, and mindful eating rituals. How you eat matters as much as what you eat — slow down, chew, and give the meal your full attention.</p>
+  <div class="cp-herbs"><span>Herbs</span><i>peppermint</i><i>fennel</i><i>ginger</i><i>dandelion</i></div>
+  <div class="cp-grid">
+    <div class="cp-item"><p class="cp-label">Tea</p><p>Peppermint, fennel, and ginger tea after meals.</p></div>
+    <div class="cp-item"><p class="cp-label">Cooler / Juice</p><p>Celery, apple, ginger, and lemon digestive juice.</p></div>
+    <div class="cp-item"><p class="cp-label">Salad</p><p>Fennel, apple, celery, and parsley salad.</p></div>
+    <div class="cp-item"><p class="cp-label">Warm Meal</p><p>Ginger apple oats, or a mushroom rice bowl with fermented vegetables.</p></div>
+    <div class="cp-item"><p class="cp-label">Snack</p><p>Stewed apples with cinnamon.</p></div>
+    <div class="cp-item"><p class="cp-label">Daily Practice</p><p>Walk after meals and belly breathing before you eat.</p></div>
+    <div class="cp-item"><p class="cp-label">Ease Up On</p><p>Eating while scrolling, rushing, and overeating late.</p></div>
+    <div class="cp-item"><p class="cp-label">Journal</p><p>“What am I still digesting emotionally?”</p></div>
+  </div>
+  <div class="cp-play"><p class="cp-label">🃏 Healing Hand — Play it</p><p>In hand: Ginger ⭐2 (Circulation / Digestion) and Peppermint ⭐1 (Digestion / Breath). Patient challenge: Digestive Distress — play ginger or peppermint against it. Cook the card: ginger tea, soup, stir-fry, or juice.</p></div>
+</section>
+
+<!-- BRAIN -->
+<section class="section cp-plan" id="brain" style="--menuColor:#6b5ca8">
+  <p class="eyebrow">Mind / Clarity · Focus / Reset</p>
+  <h2>Brain Plan</h2>
+  <p class="cp-why">Brain menus support focus, calm thinking, memory rhythm, and mental reset. The foods are rich in healthy fats and color, the drinks are steady rather than jittery, and the practice is clearing space — one thought at a time.</p>
+  <div class="cp-herbs"><span>Herbs</span><i>rosemary</i><i>ginkgo</i><i>sage</i><i>mint</i></div>
+  <div class="cp-grid">
+    <div class="cp-item"><p class="cp-label">Tea</p><p>Rosemary + ginkgo tea in the morning; green tea if you want a second cup.</p></div>
+    <div class="cp-item"><p class="cp-label">Cooler / Juice</p><p>Blueberry and walnut smoothie with oat milk.</p></div>
+    <div class="cp-item"><p class="cp-label">Salad</p><p>Dark leafy greens, blueberries, pumpkin seeds, and walnuts.</p></div>
+    <div class="cp-item"><p class="cp-label">Warm Meal</p><p>Mushroom and walnut bowl with greens and quinoa.</p></div>
+    <div class="cp-item"><p class="cp-label">Snack</p><p>A small handful of walnuts with blueberries.</p></div>
+    <div class="cp-item"><p class="cp-label">Daily Practice</p><p>Brain-dump journal for five minutes, then single-task for twenty.</p></div>
+    <div class="cp-item"><p class="cp-label">Ease Up On</p><p>Multitasking marathons, late-night screens, and skipping meals.</p></div>
+    <div class="cp-item"><p class="cp-label">Journal</p><p>“What thought keeps repeating — and what can be simplified today?”</p></div>
+  </div>
+  <div class="cp-play"><p class="cp-label">🃏 Healing Hand — Play it</p><p>No Brain card yet. Closest challenge: Headache / Migraine — ginger, peppermint, and chamomile. Next cards to build: rosemary and ginkgo.</p></div>
+</section>
+
+<!-- THYROID -->
+<section class="section alt cp-plan" id="thyroid" style="--menuColor:#b5547d">
+  <p class="eyebrow">Balance / Rhythm · Steady / Support</p>
+  <h2>Thyroid Plan</h2>
+  <p class="cp-why">Thyroid menus support steady rhythm — minerals from food, regular meals, and calm. The thyroid runs on routine: enough selenium and iodine from food, steady sleep, and stress kept low.</p>
+  <div class="cp-herbs"><span>Herbs</span><i>ashwagandha</i><i>lemon balm</i><i>nettle</i><i>ginger</i></div>
+  <div class="cp-grid">
+    <div class="cp-item"><p class="cp-label">Tea</p><p>Lemon balm + nettle tea, once a day.</p></div>
+    <div class="cp-item"><p class="cp-label">Cooler / Juice</p><p>Green smoothie with berries and pumpkin seeds.</p></div>
+    <div class="cp-item"><p class="cp-label">Salad</p><p>Leafy greens, Brazil nuts, pumpkin seeds, and citrus salad.</p></div>
+    <div class="cp-item"><p class="cp-label">Warm Meal</p><p>Quinoa bowl with greens, beans, and Brazil nuts.</p></div>
+    <div class="cp-item"><p class="cp-label">Snack</p><p>One or two Brazil nuts with berries — that is enough for selenium in a day.</p></div>
+    <div class="cp-item"><p class="cp-label">Daily Practice</p><p>Steady sleep routine and a slow morning — no rushing the first hour.</p></div>
+    <div class="cp-item"><p class="cp-label">Ease Up On</p><p>Skipping meals, excess alcohol, and chronic stress.</p></div>
+    <div class="cp-item"><p class="cp-label">Journal</p><p>“What would steady feel like in my body?”</p></div>
+  </div>
+  <div class="cp-play"><p class="cp-label">🃏 Healing Hand — Play it</p><p>No Thyroid card yet — ashwagandha is next. Closest cards: Chamomile and Lavender for the calm side.</p></div>
+</section>
+
+<!-- KIDNEYS & ADRENALS -->
+<section class="section alt cp-plan" id="kidneys" style="--menuColor:#3f7fae">
+  <p class="eyebrow">Water / Reserve · Hydrate / Restore</p>
+  <h2>Kidneys &amp; Adrenals Plan</h2>
+  <p class="cp-why">Kidney menus support hydration, mineral rhythm, rest, and deeper reserves. This plan is about water in every form — in the cup, in the food, and in the pace of the day — and about protecting your energy instead of spending it all by noon.</p>
+  <div class="cp-herbs"><span>Herbs</span><i>nettle</i><i>corn silk</i><i>parsley</i><i>dandelion leaf</i></div>
+  <div class="cp-grid">
+    <div class="cp-item"><p class="cp-label">Tea</p><p>Nettle + corn silk tea, once a day.</p></div>
+    <div class="cp-item"><p class="cp-label">Cooler / Juice</p><p>Cucumber, celery, parsley, and lemon cooler — plus cucumber water through the day.</p></div>
+    <div class="cp-item"><p class="cp-label">Salad</p><p>Cucumber, seaweed, black bean, and parsley salad.</p></div>
+    <div class="cp-item"><p class="cp-label">Warm Meal</p><p>Slow-cooked black beans with seaweed, celery, and parsley over rice.</p></div>
+    <div class="cp-item"><p class="cp-label">Snack</p><p>Cucumber and celery sticks with lemon.</p></div>
+    <div class="cp-item"><p class="cp-label">Daily Practice</p><p>Legs up the wall for ten minutes and a slow evening routine.</p></div>
+    <div class="cp-item"><p class="cp-label">Ease Up On</p><p>Late caffeine, excess salt, and running on empty.</p></div>
+    <div class="cp-item"><p class="cp-label">Journal</p><p>“Where am I leaking energy — and what would protect my reserves?”</p></div>
+  </div>
+  <div class="cp-play"><p class="cp-label">🃏 Healing Hand — Play it</p><p>No White Belt card yet for this system — the next cards to build are nettle, corn silk, and parsley.</p></div>
+</section>
+
+<!-- SKIN & LYMPH -->
+<section class="section cp-plan" id="skin" style="--menuColor:#d97b9b">
+  <p class="eyebrow">Boundary / Flow · Clear / Move</p>
+  <h2>Skin &amp; Lymph Plan</h2>
+  <p class="cp-why">Skin menus support skin clarity, lymph movement, and healthy boundaries. The food is light and watery, the drinks are floral and cleansing in the traditional sense, and the practice is movement — lymph only moves when you do.</p>
+  <div class="cp-herbs"><span>Herbs</span><i>calendula</i><i>burdock</i><i>red clover</i><i>nettle</i></div>
+  <div class="cp-grid">
+    <div class="cp-item"><p class="cp-label">Tea</p><p>Calendula + burdock tea, once a day.</p></div>
+    <div class="cp-item"><p class="cp-label">Cooler / Juice</p><p>Watermelon, cucumber, and citrus cooler.</p></div>
+    <div class="cp-item"><p class="cp-label">Salad</p><p>Citrus, cucumber, parsley, and greens salad.</p></div>
+    <div class="cp-item"><p class="cp-label">Warm Meal</p><p>Steamed greens with lemon, garlic, and parsley over millet.</p></div>
+    <div class="cp-item"><p class="cp-label">Snack</p><p>Watermelon and citrus slices.</p></div>
+    <div class="cp-item"><p class="cp-label">Daily Practice</p><p>Dry brushing, then rebounding or a light bounce for a few minutes.</p></div>
+    <div class="cp-item"><p class="cp-label">Ease Up On</p><p>Heavy fried foods, excess sugar, and skipping water.</p></div>
+    <div class="cp-item"><p class="cp-label">Journal</p><p>“What boundary needs care — and what would let my surface breathe?”</p></div>
+  </div>
+  <div class="cp-play"><p class="cp-label">🃏 Healing Hand — Play it</p><p>No Skin card on the page yet — calendula is already in the deck file, it just needs its card. Next up: burdock, red clover, and nettle.</p></div>
+</section>
+
+<!-- NERVOUS SYSTEM -->
+<section class="section alt cp-plan" id="nervous" style="--menuColor:#4f9d8f">
+  <p class="eyebrow">Calm / Regulation · Settle / Steady</p>
+  <h2>Nervous System Plan</h2>
+  <p class="cp-why">Nervous system menus support calm, steady rhythm, and regulation. The food is warm and grounding, the drinks are the classic calming herbs, and the practice is slowing the exhale — longer out than in — until the body gets the message.</p>
+  <div class="cp-herbs"><span>Herbs</span><i>chamomile</i><i>lemon balm</i><i>lavender</i><i>ashwagandha</i></div>
+  <div class="cp-grid">
+    <div class="cp-item"><p class="cp-label">Tea</p><p>Chamomile + lemon balm tea in the evening.</p></div>
+    <div class="cp-item"><p class="cp-label">Cooler / Juice</p><p>Pear, cucumber, and mint calm cooler.</p></div>
+    <div class="cp-item"><p class="cp-label">Salad</p><p>Leafy greens, avocado, cucumber, and pumpkin seed salad.</p></div>
+    <div class="cp-item"><p class="cp-label">Warm Meal</p><p>Mushroom and greens rice bowl with garlic and lemon.</p></div>
+    <div class="cp-item"><p class="cp-label">Snack</p><p>Warm oat milk with cinnamon and a banana.</p></div>
+    <div class="cp-item"><p class="cp-label">Daily Practice</p><p>Slow breathing — exhale longer than you inhale — then ten quiet minutes with no screens.</p></div>
+    <div class="cp-item"><p class="cp-label">Ease Up On</p><p>Too much caffeine, doomscrolling, and skipping sleep.</p></div>
+    <div class="cp-item"><p class="cp-label">Journal</p><p>“What would steady feel like today?”</p></div>
+  </div>
+  <div class="cp-play"><p class="cp-label">🃏 Healing Hand — Play it</p><p>In hand: Basil ⭐1, Lavender ⭐1, Chamomile ⭐1 (all Calm). Patient challenge: Stress Overload — lavender or chamomile. Cook the card: chamomile tea and oats.</p></div>
+</section>
+
+<!-- EYES & VISION -->
+<section class="section cp-plan" id="eyes" style="--menuColor:#e07856">
+  <p class="eyebrow">Sight / Focus · See / Rest</p>
+  <h2>Eyes &amp; Vision Plan</h2>
+  <p class="cp-why">Eye menus support sight, focus, and rest. The foods are rich in color — orange, gold, deep green — and the practice is giving the eyes real breaks: look far away, blink, and let them rest the way any muscle needs rest.</p>
+  <div class="cp-herbs"><span>Herbs</span><i>eyebright</i><i>bilberry</i><i>goji</i><i>calendula</i></div>
+  <div class="cp-grid">
+    <div class="cp-item"><p class="cp-label">Tea</p><p>Bilberry + eyebright tea, once a day.</p></div>
+    <div class="cp-item"><p class="cp-label">Cooler / Juice</p><p>Carrot, mango, and goji smoothie.</p></div>
+    <div class="cp-item"><p class="cp-label">Salad</p><p>Carrot, mango, greens, and pumpkin seed salad.</p></div>
+    <div class="cp-item"><p class="cp-label">Warm Meal</p><p>Sweet potato and carrot bowl with greens and turmeric.</p></div>
+    <div class="cp-item"><p class="cp-label">Snack</p><p>Goji berries and pumpkin seeds.</p></div>
+    <div class="cp-item"><p class="cp-label">Daily Practice</p><p>Every 20 minutes: look far away for 20 seconds and blink slowly.</p></div>
+    <div class="cp-item"><p class="cp-label">Ease Up On</p><p>Staring at screens without breaks, rubbing tired eyes, and short sleep.</p></div>
+    <div class="cp-item"><p class="cp-label">Journal</p><p>“What do I need to see clearly?”</p></div>
+  </div>
+  <div class="cp-play"><p class="cp-label">🃏 Healing Hand — Play it</p><p>No White Belt card yet for this system — the next cards to build are eyebright, bilberry, and goji.</p></div>
+</section>
+
+<!-- BLOOD & CIRCULATION -->
+<section class="section alt cp-plan" id="blood" style="--menuColor:#a63d2f">
+  <p class="eyebrow">Movement / Warmth · Move / Warm</p>
+  <h2>Blood &amp; Circulation Plan</h2>
+  <p class="cp-why">Circulation menus support movement and warmth through the body. The foods are warming spices, roots, and deep color, and the practice is the simplest one there is: walk, stretch, and don't sit still all day.</p>
+  <div class="cp-herbs"><span>Herbs</span><i>ginger</i><i>cayenne</i><i>garlic</i><i>cinnamon</i></div>
+  <div class="cp-grid">
+    <div class="cp-item"><p class="cp-label">Tea</p><p>Ginger + cinnamon warming tea, once a day.</p></div>
+    <div class="cp-item"><p class="cp-label">Cooler / Juice</p><p>Beet, carrot, ginger, and lime tonic.</p></div>
+    <div class="cp-item"><p class="cp-label">Salad</p><p>Beet, carrot, citrus, and arugula salad.</p></div>
+    <div class="cp-item"><p class="cp-label">Warm Meal</p><p>Spiced lentil and ginger stew with greens.</p></div>
+    <div class="cp-item"><p class="cp-label">Snack</p><p>Roasted pumpkin seeds with a pinch of cayenne.</p></div>
+    <div class="cp-item"><p class="cp-label">Daily Practice</p><p>A brisk walk and a gentle full-body stretch.</p></div>
+    <div class="cp-item"><p class="cp-label">Ease Up On</p><p>Sitting all day, excess salt, and heavy cold meals.</p></div>
+    <div class="cp-item"><p class="cp-label">Journal</p><p>“Where do I feel stuck — and what would movement look like?”</p></div>
+  </div>
+  <div class="cp-play"><p class="cp-label">🃏 Healing Hand — Play it</p><p>In hand: Garlic ⭐2 (Circulation / Immunity) and Cinnamon ⭐2 (Blood Sugar / Warmth). Garlic also backs the Lung Congestion patient. Cook the card: garlic broths, cinnamon teas and oats.</p></div>
+</section>
+
+<!-- SPLEEN -->
+<section class="section cp-plan" id="spleen" style="--menuColor:#c99a4b">
+  <p class="eyebrow">Grounding / Nourishment · Ground / Steady</p>
+  <h2>Spleen Plan</h2>
+  <p class="cp-why">Spleen menus support grounding and steady nourishment. The food is warm, slow-cooked, and simple — the opposite of rushed and cold — and the practice is eating like it matters: seated, unhurried, and warm.</p>
+  <div class="cp-herbs"><span>Herbs</span><i>ginger</i><i>astragalus</i><i>cinnamon</i><i>fennel</i></div>
+  <div class="cp-grid">
+    <div class="cp-item"><p class="cp-label">Tea</p><p>Ginger + astragalus root tea, once a day.</p></div>
+    <div class="cp-item"><p class="cp-label">Cooler / Juice</p><p>Sweet potato, apple, and ginger smoothie.</p></div>
+    <div class="cp-item"><p class="cp-label">Salad</p><p>Roasted squash, apple, and greens salad.</p></div>
+    <div class="cp-item"><p class="cp-label">Warm Meal</p><p>Slow-cooked squash and lentil stew with ginger and cinnamon.</p></div>
+    <div class="cp-item"><p class="cp-label">Snack</p><p>Roasted pumpkin seeds and apple slices.</p></div>
+    <div class="cp-item"><p class="cp-label">Daily Practice</p><p>Eat warm, sit down, and chew slowly — one meal a day with no rush.</p></div>
+    <div class="cp-item"><p class="cp-label">Ease Up On</p><p>Cold raw overload, skipping meals, and eating on the run.</p></div>
+    <div class="cp-item"><p class="cp-label">Journal</p><p>“What would feeling grounded change today?”</p></div>
+  </div>
+  <div class="cp-play"><p class="cp-label">🃏 Healing Hand — Play it</p><p>No Spleen card yet — ginger and cinnamon are already in the deck and back this plan's warming food. Next up: astragalus and fennel.</p></div>
+</section>
+
+<!-- REPRODUCTIVE -->
+<section class="section alt cp-plan" id="reproductive" style="--menuColor:#8e5572">
+  <p class="eyebrow">Creation / Flow · Flow / Nourish</p>
+  <h2>Reproductive Plan</h2>
+  <p class="cp-why">Reproductive menus support flow, rhythm, and nourishment. The foods are rich in minerals and healthy fats, the teas are the classic women's herbs traditionally used for cycle support, and the practice is rest — real rest, not pushing through.</p>
+  <div class="cp-herbs"><span>Herbs</span><i>raspberry leaf</i><i>nettle</i><i>red clover</i><i>maca</i></div>
+  <div class="cp-grid">
+    <div class="cp-item"><p class="cp-label">Tea</p><p>Raspberry leaf + nettle tea, once a day.</p></div>
+    <div class="cp-item"><p class="cp-label">Cooler / Juice</p><p>Beet, pomegranate, and raspberry cooler.</p></div>
+    <div class="cp-item"><p class="cp-label">Salad</p><p>Beet, raspberry, greens, and pumpkin seed salad.</p></div>
+    <div class="cp-item"><p class="cp-label">Warm Meal</p><p>Warm quinoa bowl with beets, greens, and tahini.</p></div>
+    <div class="cp-item"><p class="cp-label">Snack</p><p>Raspberries and pumpkin seeds.</p></div>
+    <div class="cp-item"><p class="cp-label">Daily Practice</p><p>Rest when tired, and a gentle hip-opening stretch.</p></div>
+    <div class="cp-item"><p class="cp-label">Ease Up On</p><p>Pushing through exhaustion, excess caffeine, and ignoring your rhythm.</p></div>
+    <div class="cp-item"><p class="cp-label">Journal</p><p>“What wants to be created — or released?”</p></div>
+  </div>
+  <div class="cp-play"><p class="cp-label">🃏 Healing Hand — Play it</p><p>No White Belt card yet for this system — the next cards to build are raspberry leaf, nettle, red clover, and maca.</p></div>
+</section>
+
+<!-- WHOLE BODY · DAILY BASE -->
+<section class="section cp-plan" id="whole-body" style="--menuColor:#668c68">
+  <p class="eyebrow">The Daily Base · Every System, Every Day</p>
+  <h2>Whole Body Plan</h2>
+  <p class="cp-why">Before any single system, there is the base. These five things support every system on this page at once. If you do nothing else, do these — they are the foundation the twelve plans stand on.</p>
+  <div class="cp-grid">
+    <div class="cp-item"><p class="cp-label">Water</p><p>Water first, before anything else. Warm lemon water in the morning, water with every meal.</p></div>
+    <div class="cp-item"><p class="cp-label">Greens</p><p>Dark leafy greens every day — in a salad, a bowl, or a smoothie. One big handful minimum.</p></div>
+    <div class="cp-item"><p class="cp-label">Walk</p><p>Ten minutes after your biggest meal. It helps digestion, circulation, and blood sugar rhythm.</p></div>
+    <div class="cp-item"><p class="cp-label">Tea</p><p>One herb tea a day, picked from the system you are working on that week.</p></div>
+    <div class="cp-item"><p class="cp-label">Sleep</p><p>Same wind-down, same wake time. The body repairs on a rhythm, not on willpower.</p></div>
+    <div class="cp-item"><p class="cp-label">One Question</p><p>Each night: “What did my body ask for today — and did I listen?”</p></div>
+  </div>
+  <div class="cp-play"><p class="cp-label">🃏 Healing Hand — Play it</p><p>Draw any White Belt card and cook it this week — tea, soup, salad, or a warm meal. That's the whole loop in one move.</p></div>
+</section>
+
+<!-- COOK THE PLAN -->
+<section class="section alt cp-cta">
+  <p class="eyebrow">Cook — From Plan to Plate</p>
+  <h2>Cook the plan.</h2>
+  <p class="lead">Knowing is step one. Cooking is step two. The 21-Day Kitchen Reset turns these plans into cooked meals — shop once, prep together, eat different every night. Founding beta, $49 test price, 10 spots.</p>
+  <div class="actions">
+    <a class="btn" href="index.html#membership">See Membership</a>
+    <a class="btn ghost" href="index.html#organ-menus">Explore the Organ Menus</a>
+    <a class="btn ghost" href="index.html#healing-hand">Play Healing Hand</a>
+  </div>
+  <p class="cp-note" style="margin: 2rem auto 0;">Plant Dojo offers educational wellness guidance only — not medical advice. Nothing here diagnoses, treats, or cures any condition. If you have a health concern, talk to your clinician.</p>
+</section>
+
+<footer class="section" style="padding-top: 2rem;">
+  <p>© <span id="year">2026</span> Plant Dojo Body OS + Healing Hand · Educational use only.</p>
+  <p><a href="#home">Back to top ↑</a> · <a href="index.html">Plant Dojo home</a></p>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
